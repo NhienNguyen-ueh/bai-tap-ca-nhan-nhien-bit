@@ -1,0 +1,103 @@
+@model IEnumerable<_31241026871_NguyenMuoiNhien.Models.Movie>
+
+@{
+    ViewData["Title"] = "Meowy Movie Store";
+}
+
+<!-- BANNER MÈO CON -->
+<section class="meowy-hero">
+    <div class="meowy-hero-content">
+        <span class="meowy-tag">🐾 WELCOME TO MEOWY MOVIE STORE</span>
+
+        <h1>
+            Một chút phim hay,
+            <span>một chút meow!</span>
+        </h1>
+
+        <p>
+            Chào mừng bạn đến với thế giới điện ảnh của
+            những chú mèo đáng yêu. Chọn bộ phim yêu thích
+            và tận hưởng những khoảnh khắc ấm áp nhé!
+        </p>
+
+        <a href="#movie-collection" class="meowy-explore-btn">
+            🎬 Khám phá phim ngay
+        </a>
+
+        <div class="meowy-hero-note">
+            🎄 Christmas Special • Made with love & paws 🐾
+        </div>
+    </div>
+
+    <div class="meowy-hero-art">
+        <span class="meowy-star star-one">✦</span>
+        <span class="meowy-star star-two">✧</span>
+
+        <div class="meowy-cat-circle"></div>
+
+        <img src="~/images/meowy-cat.png" asp-append-version="true" class="meowy-cat-image"
+             alt="Mèo con 3D đội mũ Giáng sinh" />
+
+        <span class="meowy-paw">🐾</span>
+    </div>
+</section>
+
+<!-- DANH SÁCH PHIM -->
+<section id="movie-collection" class="meowy-collection">
+
+    <div class="meowy-section-heading">
+        <div>
+            <span class="meowy-small-label">OUR MOVIE COLLECTION</span>
+            <h2>🐱 Góc phim xinh của Meowy</h2>
+            <p>Những bộ phim thú vị được mèo con chọn riêng cho bạn!</p>
+        </div>
+
+        <span class="meowy-count">
+            🎀 @Model.Count() bộ phim
+        </span>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-12 col-sm-6 col-lg-4">
+                <article class="meowy-movie-card">
+
+                    <div class="meowy-poster-area">
+                        <span class="meowy-card-badge">🐾 Meowy Pick</span>
+
+                        <img src="@Url.Content(item.PicturePath ?? "~/images/no-image.png")" alt="Poster @item.Title"
+                             class="meowy-movie-poster" />
+                    </div>
+
+                    <div class="meowy-card-content">
+                        <h3>@item.Title</h3>
+
+                        <div class="meowy-genre">
+                            🎀 @(item.GenreObj?.Name ?? "Phim hay")
+                        </div>
+
+                        <div class="meowy-movie-details">
+                            <span>⭐ @item.Rated / 5</span>
+                            <span>📅 @item.ReleaseDate.ToString("dd/MM/yyyy")</span>
+                        </div>
+
+                        <p class="meowy-description">
+                            @item.Summary
+                        </p>
+
+                        <div class="meowy-card-bottom">
+                            <div class="meowy-price">
+                                @item.Price.ToString("N0") ₫
+                            </div>
+
+                            <a asp-controller="Movies" asp-action="AddToCart" asp-route-id="@item.ID" class="meowy-buy-btn">
+                                🛒 Thêm vào giỏ hàng
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+</section>

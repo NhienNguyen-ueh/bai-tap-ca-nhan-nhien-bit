@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<div class="meowy-success-page">
+    <div class="meowy-success-card">
+        <span class="meowy-success-label">
+            🐾 MEOWY MOVIE STORE
+        </span>
+
+        <div class="meowy-success-cat">
+            <img src="~/images/meowy-cat.png"
+                 asp-append-version="true"
+                 alt="Mèo con Meowy" />
+        </div>
+
+        <div class="meowy-success-icon">✓</div>
+
+        <h1>Meow~ Đặt hàng thành công!</h1>
+
+        <p>
+            Cảm ơn bạn đã lựa chọn Meowy Movie Store!
+            Mèo con đã ghi nhận đơn hàng của bạn rồi.
+        </p>
+
+        <p class="meowy-success-message">
+            🎄 Chúc bạn có những phút giây xem phim
+            thật ấm áp và đáng yêu! 🎀
+        </p>
+
+        <a asp-controller="Movies"
+           asp-action="Index"
+           class="meowy-success-button">
+            🐱 Tiếp tục khám phá phim
+        </a>
+    </div>
+</div>

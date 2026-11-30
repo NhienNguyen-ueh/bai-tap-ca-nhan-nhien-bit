@@ -1,0 +1,110 @@
+
+@model _31241026871_NguyenMuoiNhien.Models.ShippingDetail
+
+@{
+    ViewData["Title"] = "Checkout - Meowy Movie Store";
+}
+
+<div class="meowy-checkout-page">
+
+    <div class="meowy-checkout-header">
+        <div>
+            <span class="meowy-small-label">
+                🐾 MEOWY CHECKOUT
+            </span>
+
+            <h1>Gửi đơn hàng cùng mèo con 🎁</h1>
+
+            <p>
+                Chỉ còn một bước nữa thôi!
+                Hãy điền thông tin để Meowy chuẩn bị đơn hàng cho bạn nhé.
+            </p>
+        </div>
+
+        <span class="meowy-checkout-cat">🐱🎄</span>
+    </div>
+
+    <div class="meowy-checkout-card">
+        <div class="meowy-checkout-intro">
+            <h2>🎀 Thông tin giao hàng</h2>
+            <p>Vui lòng điền đầy đủ các thông tin bên dưới.</p>
+        </div>
+
+        <form asp-controller="Movies"
+              asp-action="Checkout"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3"></div>
+
+            <div class="meowy-form-group">
+                <label asp-for="Name">
+                    🐾 Họ và tên
+                </label>
+
+                <input asp-for="Name"
+                       class="form-control"
+                       placeholder="Nhập họ và tên của bạn" />
+
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="meowy-form-group">
+                <label asp-for="Email">
+                    💌 Email
+                </label>
+
+                <input asp-for="Email"
+                       class="form-control"
+                       placeholder="example@gmail.com" />
+
+                <span asp-validation-for="Email"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="meowy-form-group">
+                <label asp-for="Address">
+                    🏡 Địa chỉ nhận hàng
+                </label>
+
+                <input asp-for="Address"
+                       class="form-control"
+                       placeholder="Nhập địa chỉ giao hàng" />
+
+                <span asp-validation-for="Address"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="meowy-form-group">
+                <label asp-for="Mobile">
+                    📱 Số điện thoại
+                </label>
+
+                <input asp-for="Mobile"
+                       class="form-control"
+                       placeholder="Nhập số điện thoại" />
+
+                <span asp-validation-for="Mobile"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit"
+                    class="meowy-checkout-submit">
+                🎁 Hoàn thành đặt hàng
+            </button>
+        </form>
+
+        <p class="meowy-checkout-note">
+            🐱 Cảm ơn bạn đã lựa chọn Meowy Movie Store!
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

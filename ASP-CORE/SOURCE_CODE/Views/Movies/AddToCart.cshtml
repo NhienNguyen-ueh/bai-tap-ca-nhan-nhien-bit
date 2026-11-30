@@ -1,0 +1,115 @@
+@model _31241026871_NguyenMuoiNhien.Models.HoaDon
+
+@{
+    ViewData["Title"] = "Giỏ hàng của Meowy";
+}
+
+<div class="meowy-cart-page">
+
+    <div class="meowy-cart-header">
+        <div>
+            <span class="meowy-small-label">
+                🐾 MEOWY SHOPPING CART
+            </span>
+
+            <h1>Giỏ hàng nhỏ của mèo 🎀</h1>
+
+            <p>
+                Cùng Meowy kiểm tra những bộ phim bạn yêu thích nhé!
+            </p>
+        </div>
+
+        <span class="meowy-cart-decoration">🐱🎁</span>
+    </div>
+
+    <div class="meowy-cart-panel">
+
+        @if (Model == null || Model.ChiTietHoaDons == null ||
+             !Model.ChiTietHoaDons.Any())
+        {
+            <div class="meowy-empty-cart">
+                <div class="meowy-empty-icon">🐱</div>
+                <h3>Giỏ hàng đang trống!</h3>
+                <p>
+                    Mèo con đang chờ bạn chọn những bộ phim thật hay.
+                </p>
+
+                <a asp-controller="Movies" asp-action="Index" class="meowy-cart-btn">
+                    🎬 Khám phá phim
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="meowy-cart-table">
+                    <thead>
+                        <tr>
+                            <th>🎬 Phim yêu thích</th>
+                            <th>Số lượng</th>
+                            <th>Đơn giá</th>
+                            <th>Thành tiền</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model.ChiTietHoaDons)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="meowy-cart-product">
+                                        <span class="meowy-cart-film-icon">
+                                            🎞️
+                                        </span>
+                                        <strong>
+                                            @item.MovieObj.Title
+                                        </strong>
+                                    </div>
+                                </td>
+
+                                <td>@item.SoLuong</td>
+
+                                <td>
+                                    @item.MovieObj.Price.ToString("N0") ₫
+                                </td>
+
+                                <td class="meowy-cart-item-total">
+                                    @((item.SoLuong * item.MovieObj.Price).ToString("N0")) ₫
+                                </td>
+
+                                <td>
+                                    <a asp-controller="Movies" asp-action="RemoveFromCart" asp-route-maMovies="@item.MaMovie"
+                                       class="meowy-remove-btn">
+                                        ✕ Xóa
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="meowy-cart-summary">
+                <span>🎀 Tổng cộng</span>
+                <strong>
+                    @Model.TongTien.ToString("N0") ₫
+                </strong>
+            </div>
+
+            <div class="meowy-cart-actions">
+                <a asp-controller="Movies" asp-action="Index" class="meowy-continue-btn">
+                    ← Tiếp tục mua phim
+                </a>
+
+                <a asp-controller="Movies" asp-action="Checkout" class="meowy-cart-btn">
+                    🎁 Tiến hành Checkout
+                </a>
+            </div>
+        }
+    </div>
+
+    <p class="meowy-cart-footer-note">
+        🐾 Một chút phim hay, một chút meow và thật nhiều niềm vui!
+    </p>
+</div>
